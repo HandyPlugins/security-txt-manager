@@ -81,8 +81,10 @@ function display_security_txt() {
 		status_header( 200 );
 		nocache_headers();
 		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Content-Type-Options: nosniff' );
 		$content = apply_filters( 'security_txt_content', $settings['content'] );
-		echo esc_html( ensure_trailing_line_feed( $content ) );
+		// Plain text response: HTML-escaping would turn "&" and "'" in URLs and comments into entities.
+		echo ensure_trailing_line_feed( $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/plain with nosniff; tags are stripped on save.
 		exit;
 	}
 
