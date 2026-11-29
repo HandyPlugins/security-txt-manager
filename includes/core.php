@@ -137,6 +137,11 @@ function is_security_txt_request() {
  * @return mixed|string
  */
 function maybe_add_credits( $content ) {
+	// Anything after an OpenPGP signature is outside the signed content and makes strict validators reject the file.
+	if ( false !== strpos( $content, '-----BEGIN PGP SIGNED MESSAGE-----' ) ) {
+		return $content;
+	}
+
 	$settings = \SecuritytxtManager\Utils\get_settings();
 	if ( $settings['credits'] ) {
 		$content .= PHP_EOL;

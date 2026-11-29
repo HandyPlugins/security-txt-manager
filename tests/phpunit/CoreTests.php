@@ -50,6 +50,7 @@ namespace SecuritytxtManager\Tests {
 	use const SecuritytxtManager\Constants\QUERY_VAR;
 	use function SecuritytxtManager\Core\disable_canonical_redirect;
 	use function SecuritytxtManager\Core\ensure_trailing_line_feed;
+	use function SecuritytxtManager\Core\maybe_add_credits;
 	use function SecuritytxtManager\Core\setup;
 
 	/**
@@ -134,6 +135,17 @@ namespace SecuritytxtManager\Tests {
 			$content = "Contact: mailto:security@example.com\n";
 
 			$this->assertSame( $content, ensure_trailing_line_feed( $content ) );
+		}
+
+		/**
+		 * Credits are not appended after an OpenPGP signature, where they would sit outside the signed content.
+		 *
+		 * @return void
+		 */
+		public function test_skips_credits_for_signed_content() {
+			$content = "-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA256\n\nContact: mailto:security@example.com\n-----BEGIN PGP SIGNATURE-----\n\nabc=\n-----END PGP SIGNATURE-----\n";
+
+			$this->assertSame( $content, maybe_add_credits( $content ) );
 		}
 	}
 }
