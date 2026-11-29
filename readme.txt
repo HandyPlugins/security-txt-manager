@@ -4,7 +4,7 @@ Tags:              security.txt, security, responsible disclosure, bug bounty
 Requires at least: 5.7
 Tested up to:      7.2
 Requires PHP:      7.2
-Stable tag:        1.3.1
+Stable tag:        1.4
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 Donate link:       https://handyplugins.co/donate/
@@ -77,6 +77,17 @@ No. The plugin handles ".well-known/security.txt" and "security.txt" requests fo
 1. Settings Page
 
 == Changelog ==
+
+= 1.4 (29 November, 2026) =
+* Fixed "&" and apostrophes being served as HTML entities (e.g. "&amp;") in security.txt.
+* Fixed percent-encoded characters (e.g. "%20") being removed from URLs when saving. Re-save the content if it contained them.
+* Digitally signed (OpenPGP) security.txt files are now served unchanged; the escaping and "%" removal above invalidated their signatures.
+* The credits line is no longer added to signed files, where it ended up after the signature.
+* Added an `X-Content-Type-Options: nosniff` header to the security.txt response.
+* Settings can only be saved by users who can access the settings page.
+* Fixed the Credits label association on the settings page.
+* Tested with WP 7.2
+* Dependency updates.
 
 = 1.3.1 (17 August, 2026) =
 * Ensured security.txt output ends with a line feed, as required by RFC 9116.
