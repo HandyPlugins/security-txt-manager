@@ -88,7 +88,7 @@ function securitytxt_settings_screen() {
 
 			<table class="form-table">
 				<tr>
-					<th scope="row"><label for="is_sandbox"><?php esc_html_e( 'Credits', 'security-txt-manager' ); ?></label></th>
+					<th scope="row"><label for="credits"><?php esc_html_e( 'Credits', 'security-txt-manager' ); ?></label></th>
 					<td>
 						<label>
 							<input type="checkbox" <?php checked( $settings['credits'], 1 ); ?> id="credits" name="credits" value="1">
