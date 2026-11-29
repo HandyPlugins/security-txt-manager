@@ -162,7 +162,8 @@ function save_settings() {
 	$nonce = filter_input( INPUT_POST, 'security_txt_nonce', FILTER_SANITIZE_SPECIAL_CHARS );
 
 	if ( wp_verify_nonce( $nonce, 'security_txt' ) ) {
-		$security_txt_content = sanitize_textarea_field( filter_input( INPUT_POST, 'security_txt_content' ) );
+		// Strip tags but keep percent-encoded characters (e.g. %20) that sanitize_textarea_field() would remove from URLs.
+		$security_txt_content = wp_check_invalid_utf8( wp_strip_all_tags( (string) filter_input( INPUT_POST, 'security_txt_content' ) ) );
 		$settings['content']  = $security_txt_content;
 		$settings['credits']  = (bool) filter_input( INPUT_POST, 'credits' );
 
