@@ -88,7 +88,7 @@ function securitytxt_settings_screen() {
 
 			<table class="form-table">
 				<tr>
-					<th scope="row"><label for="is_sandbox"><?php esc_html_e( 'Credits', 'security-txt-manager' ); ?></label></th>
+					<th scope="row"><label for="credits"><?php esc_html_e( 'Credits', 'security-txt-manager' ); ?></label></th>
 					<td>
 						<label>
 							<input type="checkbox" <?php checked( $settings['credits'], 1 ); ?> id="credits" name="credits" value="1">
@@ -161,8 +161,11 @@ function save_settings() {
 
 	$nonce = filter_input( INPUT_POST, 'security_txt_nonce', FILTER_SANITIZE_SPECIAL_CHARS );
 
-	if ( wp_verify_nonce( $nonce, 'security_txt' ) ) {
-		$security_txt_content = sanitize_textarea_field( filter_input( INPUT_POST, 'security_txt_content' ) );
+	$capability = SECURITY_TXT_MANAGER_IS_NETWORK ? 'manage_network' : CAPABILITY;
+
+	if ( wp_verify_nonce( $nonce, 'security_txt' ) && current_user_can( $capability ) ) {
+		// Strip tags but keep percent-encoded characters (e.g. %20) that sanitize_textarea_field() would remove from URLs.
+		$security_txt_content = wp_check_invalid_utf8( wp_strip_all_tags( (string) filter_input( INPUT_POST, 'security_txt_content' ) ) );
 		$settings['content']  = $security_txt_content;
 		$settings['credits']  = (bool) filter_input( INPUT_POST, 'credits' );
 
